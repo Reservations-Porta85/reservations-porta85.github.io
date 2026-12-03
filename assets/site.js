@@ -9,9 +9,8 @@ var t=document.title.split(' | ')[0];
 var em=document.getElementById('c-mail'),wa=document.getElementById('c-wa');
 if(em&&S.email){em.href='mailto:'+S.email+'?subject='+encodeURIComponent('Enquiry: '+t);em.style.display='block'}
 if(wa&&S.whatsapp){wa.href='https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent('Hello, I am interested in: '+t);wa.style.display='block'}
-var g=document.getElementById('gallery');if(!g)return;var ok=[],done=0,max=20;
-for(var i=1;i<=max;i++)(function(i){var im=new Image();im.onload=function(){ok[i]='photos/'+i+'.jpg';fin()};im.onerror=fin;im.src='photos/'+i+'.jpg'})(i);
-function fin(){if(++done<max)return;var list=ok.filter(Boolean);if(!list.length){g.classList.add('empty');return}
+var g=document.getElementById('gallery');if(!g)return;var n=+g.dataset.n||0;var ok=[];for(var i=1;i<=n;i++)ok[i]='photos/'+i+'.jpg';fin();
+function fin(){var list=ok.filter(Boolean);if(!list.length){g.classList.add('empty');return}
 var m=document.getElementById('main-photo'),th=document.getElementById('thumbs');m.src=list[0];
 list.forEach(function(s,k){var im=document.createElement('img');im.src=s;if(!k)im.className='on';im.onclick=function(){m.src=s;th.querySelectorAll('img').forEach(function(x){x.classList.remove('on')});im.className='on'};th.appendChild(im)});if(list.length<2)th.style.display='none'}
 })();
